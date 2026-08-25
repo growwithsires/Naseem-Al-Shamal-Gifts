@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" x-data="{ lang: 'en', mobileMenu: false, activeFilter: 'all' }" :dir="lang === 'ar' ? 'rtl' : 'ltr'" :lang="lang">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Naseem Al Shamal Gifts | نسيم الشمال للهدايا</title>
+  <meta name="description" content="Premier gift, boutique, and flower shop in Sharjah, UAE. Fresh bouquets, luxury hampers, perfumes, chocolates, and same-day delivery." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Noto+Kufi+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emerald: { deep: '#0A2E23' },
+            gold: { DEFAULT: '#D4AF37', light: '#E8C84A', dark: '#B8941F' },
+            cream: '#F9F8F6',
+            charcoal: '#1E1E1E',
+          },
+          fontFamily: {
+            serif: ['Playfair Display', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            arabic: ['Noto Kufi Arabic', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    [dir="rtl"] body { font-family: 'Noto Kufi Arabic', sans-serif; }
+    .glass { background: rgba(255,255,255,0.08); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.12); }
+    .glass-card { background: rgba(255,255,255,0.7); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.5); }
+    .hero-overlay { background: linear-gradient(135deg, rgba(10,46,35,0.88) 0%, rgba(10,46,35,0.72) 50%, rgba(10,46,35,0.85) 100%); }
+    .gold-gradient { background: linear-gradient(135deg, #D4AF37 0%, #E8C84A 50%, #D4AF37 100%); }
+    .card-hover img { transition: transform 0.6s cubic-bezier(0.23,1,0.32,1); }
+    .card-hover:hover img { transform: scale(1.08); }
+    .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .nav-scrolled { background: rgba(10,46,35,0.95) !important; backdrop-filter: blur(20px) !important; box-shadow: 0 4px 30px rgba(0,0,0,0.15); }
+    .whatsapp-btn { transition: all 0.3s ease; }
+    .whatsapp-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(37,211,102,0.35); }
+    .filter-btn.active { background: #0A2E23; color: #D4AF37; }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+    .float-anim { animation: float 3s ease-in-out infinite; }
+    .line-clamp-2 { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #F9F8F6; }
+    ::-webkit-scrollbar-thumb { background: #0A2E23; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #D4AF37; }
+  </style>
+</head>
+<body class="bg-cream text-charcoal antialiased">
+
+  <!-- NAVBAR -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-emerald-deep/80 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="#" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-full gold-gradient flex items-center justify-center shadow-lg">
+            <svg class="w-5 h-5 text-emerald-deep" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+          </div>
+          <div>
+            <span class="text-white font-serif text-lg font-semibold tracking-wide block leading-tight">Naseem Al Shamal Gifts</span>
+            <span class="text-gold text-xs tracking-wider font-arabic block leading-tight">نسيم الشمال للهدايا</span>
+          </div>
+        </a>
+        <div class="hidden lg:flex items-center gap-8">
+          <a href="#home" class="text-white/80 hover:text-gold transition-colors text-sm font-medium tracking-wide">Home</a>
+          <a href="#categories" class="text-white/80 hover:text-gold transition-colors text-sm font-medium tracking-wide">Categories</a>
+          <a href="#products" class="text-white/80 hover:text-gold transition-colors text-sm font-medium tracking-wide">Featured Products</a>
+          <a href="#why-us" class="text-white/80 hover:text-gold transition-colors text-sm font-medium tracking-wide">Why Choose Us</a>
+          <a href="#contact" class="text-white/80 hover:text-gold transition-colors text-sm font-medium tracking-wide">Contact Us</a>
+        </div>
+        <div class="flex items-center gap-4">
+          <button @click="lang = lang === 'en' ? 'ar' : 'en'" class="text-white/70 hover:text-gold transition-colors text-xs font-medium border border-white/20 rounded-full px-3 py-1.5 hover:border-gold/50">
+            <span x-text="lang === 'en' ? 'عربي' : 'EN'"></span>
+          </button>
+          <a href="https://wa.me/971526894046" target="_blank" rel="noopener noreferrer" class="whatsapp-btn hidden sm:flex items-center gap-2 bg-[#25D366] hover:bg-[#20BD5B] text-white rounded-full px-5 py-2.5 text-sm font-semibold shadow-lg">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            <span x-text="lang === 'en' ? 'Order on WhatsApp' : 'اطلب عبر واتساب'"></span>
+          </a>
+          <button @click="mobileMenu = !mobileMenu" class="lg:hidden text-white p-2">
+            <svg x-show="!mobileMenu" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <svg x-show="mobileMenu" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div x-show="mobileMenu" x-transition class="lg:hidden bg-emerald-deep/98 backdrop-blur-xl border-t border-white/10 px-4 pb-6 pt-2" @click="mobileMenu = false">
+      <div class="flex flex-col gap-1">
+        <a href="#home" class="text-white/80 hover:text-gold py-3 px-4 rounded-lg hover:bg-white/5 transition-all text-sm font-medium">Home</a>
+        <a href="#categories" class="text-white/80 hover:text-gold py-3 px-4 rounded-lg hover:bg-white/5 transition-all text-sm font-medium">Categories</a>
+        <a href="#products" class="text-white/80 hover:text-gold py-3 px-4 rounded-lg hover:bg-white/5 transition-all text-sm font-medium">Featured Products</a>
+        <a href="#why-us" class="text-white/80 hover:text-gold py-3 px-4 rounded-lg hover:bg-white/5 transition-all text-sm font-medium">Why Choose Us</a>
+        <a href="#contact" class="text-white/80 hover:text-gold py-3 px-4 rounded-lg hover:bg-white/5 transition-all text-sm font-medium">Contact Us</a>
+        <a href="https://wa.me/971526894046" target="_blank" rel="noopener noreferrer" class="whatsapp-btn flex items-center justify-center gap-2 bg-[#25D366] text-white rounded-full px-5 py-3 text-sm font-semibold mt-3 shadow-lg">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          <span x-text="lang === 'en' ? 'Order on WhatsApp' : 'اطلب عبر واتساب'"></span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="home" class="relative min-h-screen flex items-center overflow-hidden">
+    <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&q=80&w=1920" alt="Luxury gifts and golden festive lights" class="absolute inset-0 w-full h-full object-cover" loading="eager" />
+    <div class="hero-overlay absolute inset-0"></div>
+    <div class="absolute top-20 right-10 w-72 h-72 bg-gold/5 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-20 left-10 w-96 h-96 bg-gold/3 rounded-full blur-3xl"></div>
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 bg-gold/10 border border-gold/20 rounded-full px-5 py-2 mb-8">
+          <div class="w-2 h-2 rounded-full bg-gold animate-pulse"></div>
+          <span class="text-gold text-sm font-medium tracking-wider uppercase">Sharjah's Premier Gift Destination</span>
+        </div>
+        <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl text-white font-bold leading-tight mb-6">
+          <span x-text="lang === 'en' ? 'Curated Gifts for Every' : 'هدايا مختارة لكل'"></span><br/>
+          <span class="text-gold italic" x-text="lang === 'en' ? 'Unforgettable Moment' : 'لحظة لا تُنسى'"></span>
+        </h1>
+        <p class="text-white/70 text-lg sm:text-xl leading-relaxed mb-10 max-w-2xl font-light" x-text="lang === 'en' ? 'From fresh luxury bouquets to bespoke gift boxes and artisan chocolates in Sharjah & Dubai.' : 'من باقات فاخرة طازجة إلى علب هدايا مخصصة وشوكولاتة حرفية في الشارقة ودبي.'"></p>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href="#products" class="gold-gradient text-emerald-deep font-semibold px-8 py-4 rounded-full text-center hover:shadow-xl hover:shadow-gold/20 transition-all duration-300 hover:-translate-y-1 text-sm tracking-wide uppercase">
+            <span x-text="lang === 'en' ? 'Explore Collection' : 'استكشف المجموعة'"></span>
+          </a>
+          <a href="https://wa.me/971526894046" target="_blank" rel="noopener noreferrer" class="border-2 border-white/30 text-white hover:border-gold hover:text-gold font-semibold px-8 py-4 rounded-full text-center transition-all duration-300 hover:-translate-y-1 text-sm tracking-wide uppercase flex items-center justify-center gap-3">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            <span x-text="lang === 'en' ? 'Quick Order via WhatsApp' : 'اطلب سريعاً عبر واتساب'"></span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 float-anim">
+      <span class="text-white/40 text-xs tracking-widest uppercase">Scroll</span>
+      <svg class="w-5 h-5 text-gold/60" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section id="categories" class="py-24 lg:py-32 bg-cream relative overflow-hidden">
+    <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-gold/30 to-transparent"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 fade-up">
+        <span class="text-gold text-sm font-semibold tracking-widest uppercase">Our Collections</span>
+        <h2 class="font-serif text-4xl sm:text-5xl text-charcoal mt-4 mb-6 font-bold">
+          <span x-text="lang === 'en' ? 'Explore Our Categories' : 'استكشف فئاتنا'"></span>
+        </h2>
+        <p class="text-charcoal/60 max-w-2xl mx-auto text-lg" x-text="lang === 'en' ? 'Handpicked collections for every occasion, crafted with care and delivered with love.' : 'مجموعات منتقاة يدوياً لكل مناسبة، مصنوعة بعناية ومسقّطة بحب.'"></p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        <div class="card-hover group rounded-2xl overflow-hidden glass-card shadow-lg hover:shadow-2xl transition-all duration-500 fade-up cursor-pointer">
+          <div class="relative h-64 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&q=80&w=800" alt="Fresh flower arrangements" class="w-full h-full object-cover" loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-t from-emerald-deep/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-6 translate-y-4 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-500">
+              <span class="text-gold text-xs tracking-widest uppercase font-semibold">View Collection</span>
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-deep/5 flex items-center justify-center group-hover:bg-gold/10 transition-colors">
+                <svg class="w-5 h-5 text-emerald-deep group-hover:text-gold transition-colors" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5"/></svg>
+              </div>
+              <h3 class="font-serif text-xl font-semibold text-charcoal" x-text="lang === 'en' ? 'Fresh Flowers & Bouquets' : 'زهور طازجة وباقة'"></h3>
+            </div>
+            <p class="text-charcoal/60 text-sm leading-relaxed" x-text="lang === 'en' ? 'Elegant arrangements of premium roses, lilies, and exotic blooms for every occasion.' : 'ترتيبات أنيقة من الورود الفاخرة والزنبق والأزهار الاستوائية لكل مناسبة.'"></p>
+          </div>
+        </div>
+
+        <div class="card-hover group rounded-2xl overflow-hidden glass-card shadow-lg hover:shadow-2xl transition-all duration-500 fade-up cursor-pointer">
+          <div class="relative h-64 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&q=80&w=800" alt="Customized gift boxes" class="w-full h-full object-cover" loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-t from-emerald-deep/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-6 translate-y-4 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-500">
+              <span class="text-gold text-xs tracking-widest uppercase font-semibold">View Collection</span>
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-deep/5 flex items-center justify-center group-hover:bg-gold/10 transition-colors">
+                <svg class="w-5 h-5 text-emerald-deep group-hover:text-gold transition-colors" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 11.25v8.25a1.5 1.5 0 01-1.5 1.5H5.25a1.5 1.5 0 01-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 109.375 7.5H12m0-2.625V7.5m0-2.625A2.625 2.625 0 1114.625 7.5H12m0 0V21m-8.625-9.75h18c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125h-18c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z"/></svg>
+              </div>
+              <h3 class="font-serif text-xl font-semibold text-charcoal" x-text="lang === 'en' ? 'Luxury Gift Sets & Hampers' : 'مجموعات الهدايا الفاخرة'"></h3>
+            </div>
+            <p class="text-charcoal/60 text-sm leading-relaxed" x-text="lang === 'en' ? 'Bespoke gift boxes curated with premium items, ribbons, and personalized touches.' : 'علب هدايا مخصصة منتقاة بعناية مع عناصر فاخرة ولمسات شخصية.'"></p>
+          </div>
+        </div>
+
+        <div class="card-hover group rounded-2xl overflow-hidden glass-card shadow-lg hover:shadow-2xl transition-all duration-500 fade-up cursor-pointer">
+          <div class="relative h-64 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&q=80&w=800" alt="Perfumes and oud sets" class="w-full h-full object-cover" loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-t from-emerald-deep/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-6 translate-y-4 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-500">
+              <span class="text-gold text-xs tracking-widest uppercase font-semibold">View Collection</span>
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-deep/5 flex items-center justify-center group-hover:bg-gold/10 transition-colors">
+                <svg class="w-5 h-5 text-emerald-deep group-hover:text-gold transition-colors" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 18a3.75 3.75 0 00.495-7.467 5.99 5.99 0 00-1.925 3.546 5.974 5.974 0 01-2.133-1A3.75 3.75 0 0012 18z"/></svg>
+              </div>
+              <h3 class="font-serif text-xl font-semibold text-charcoal" x-text="lang === 'en' ? 'Arabic Perfumes & Fragrance' : 'عطور عربية'"></h3>
+            </div>
+            <p class="text-charcoal/60 text-sm leading-relaxed" x-text="lang === 'en' ? 'Authentic Arabian oud, bukhoor, and premium fragrance sets for the discerning connoisseur.' : 'عود عربي أصيل وبخور ومجموعات عطرية فاخرة للمحترفين.'"></p>
+          </div>
+        </div>
+
+        <div class="card-hover group rounded-2xl overflow-hidden glass-card shadow-lg hover:shadow-2xl transition-all duration-500 fade-up cursor-pointer">
+          <div class="relative h-64 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&q=80&w=800" alt="Chocolates and sweets" class="w-full h-full object-cover" loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-t from-emerald-deep/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-6 translate-y-4 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-500">
+              <span class="text-gold text-xs tracking-widest uppercase font-semibold">View Collection</span>
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-deep/5 flex items-center justify-center group-hover:bg-gold/10 transition-colors">
+                <svg class="w-5 h-5 text-emerald-deep group-hover:text-gold transition-colors" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8.25v-1.5m0 1.5c-1.355 0-2.697.056-4.024.166C6.845 8.51 6 9.473 6 10.608v2.513m6-4.871c1.355 0 2.697.056 4.024.166C17.155 8.51 18 9.473 18 10.608v2.513M15 8.25v-1.5m-6 1.5v-1.5m12 9.75l-1.5.75a3.354 3.354 0 01-3 0 3.354 3.354 0 00-3 0 3.354 3.354 0 01-3 0 3.354 3.354 0 00-3 0 3.354 3.354 0 01-3 0L3 16.5m15-3.379a48.474 48.474 0 00-6-.371c-2.032 0-4.034.126-6 .371m12 0c.39.049.777.102 1.163.16 1.07.16 1.837 1.094 1.837 2.175v5.169c0 .621-.504 1.125-1.125 1.125H4.125A1.125 1.125 0 013 20.625v-5.17c0-1.08.768-2.014 1.837-2.174A47.78 47.78 0 016 13.12M12.265 3.11a.375.375 0 11-.53 0L12 2.845l.265.265z"/></svg>
+              </div>
+              <h3 class="font-serif text-xl font-semibold text-charcoal" x-text="lang === 'en' ? 'Premium Chocolates' : 'شوكولاتة فاخرة'"></h3>
+            </div>
+            <p class="text-charcoal/60 text-sm leading-relaxed" x-text="lang === 'en' ? 'Artisan chocolate collections and premium confectionery boxes for gifting.' : 'مجموعات شوكولاتة حرفية وعلب حلويات فاخرة للهدايا.'"></p>
+          </div>
+        </div>
+
+        <div class="card-hover group rounded-2xl overflow-hidden glass-card shadow-lg hover:shadow-2xl transition-all duration-500 fade-up cursor-pointer sm:col-span-2 lg:col-span-2">
+          <div class="relative h-64 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&q=80&w=800" alt="Party and event accessories" class="w-full h-full object-cover" loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-t from-emerald-deep/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-6 translate-y-4 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-500">
+              <span class="text-gold text-xs tracking-widest uppercase font-semibold">View Collection</span>
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-deep/5 flex items-center justify-center group-hover:bg-gold/10 transition-colors">
+                <svg class="w-5 h-5 text-emerald-deep group-hover:text-gold transition-colors" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 00-2.455 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z"/></svg>
+              </div>
+              <h3 class="font-serif text-xl font-semibold text-charcoal" x-text="lang === 'en' ? 'Custom Celebration Packages' : 'حزم احتفالات مخصصة'"></h3>
+            </div>
+            <p class="text-charcoal/60 text-sm leading-relaxed" x-text="lang === 'en' ? 'Complete party and event decoration packages with balloons, banners, and personalized accessories.' : 'حزم تزيين حفلات وأحداث كاملة بالبالونات واللافتات والإكسسوارات الشخصية.'"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED PRODUCTS -->
+  <section id="products" class="py-24 lg:py-32 bg-white relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 fade-up">
+        <span class="text-gold text-sm font-semibold tracking-widest uppercase">Best Sellers</span>
+        <h2 class="font-serif text-4xl sm:text-5xl text-charcoal mt-4 mb-6 font-bold">
+          <span x-text="lang === 'en' ? 'Featured Products' : 'المنتجات المميزة'"></span>
+        </h2>
+        <p class="text-charcoal/60 max-w-2xl mx-auto text-lg" x-text="lang === 'en' ? 'Our most loved picks, ready for same-day delivery across Sharjah and Dubai.' : 'اختياراتنا الأكثر حباً، جاهزة للتسليم في نفس اليوم في الشارقة ودبي.'"></p>
+      </div>
+      <div class="flex flex-wrap justify-center gap-3 mb-12 fade-up">
+        <button @click="activeFilter = 'all'" :class="activeFilter === 'all' ? 'active' : ''" class="filter-btn px-6 py-2.5 rounded-full border border-emerald-deep/20 text-sm font-medium text-charcoal/70 hover:border-emerald-deep transition-all duration-300" x-text="lang === 'en' ? 'All' : 'الكل'"></button>
+        <button @click="activeFilter = 'flowers'" :class="activeFilter === 'flowers' ? 'active' : ''" class="filter-btn px-6 py-2.5 rounded-full border border-emerald-deep/20 text-sm font-medium text-charcoal/70 hover:border-emerald-deep transition-all duration-300" x-text="lang === 'en' ? 'Flowers' : 'زهور'"></button>
+        <button @click="activeFilter = 'gifts'" :class="activeFilter === 'gifts' ? 'active' : ''" class="filter-btn px-6 py-2.5 rounded-full border border-emerald-deep/20 text-sm font-medium text-charcoal/70 hover:border-emerald-deep transition-all duration-300" x-text="lang === 'en' ? 'Gift Sets' : 'مجموعات هدايا'"></button>
+        <button @click="activeFilter = 'perfume'" :class="activeFilter === 'perfume' ? 'active' : ''" class="filter-btn px-6 py-2.5 rounded-full border border-emerald-deep/20 text-sm font-medium text-charcoal/70 hover:border-emerald-deep transition-all duration-300" x-text="lang === 'en' ? 'Perfumes' : 'عطور'"></button>
+        <button @click="activeFilter = 'chocolate'" :class="activeFilter === 'chocolate' ? 'active' : ''" class="filter-btn px-6 py-2.5 rounded-full border border-emerald-deep/20 text-sm font-medium text-charcoal/70 hover:border-emerald-deep transition-all duration-300" x-text="lang === 'en' ? 'Chocolates' : 'شوكولاتة'"></button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div x-show="activeFilter === 'all' || activeFilter === 'flowers'" x-transition class="card-hover group rounded-2xl overflow-hidden bg-white shadow-lg hover:shadow-2xl transition-all duration-500 fade-up border border-charcoal/5">
+          <div class="relative h-72 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&q=80&w=800" alt="Royal Rose Bouquet" class="w-full h-full object-cover" loading="lazy" />
+            <div class="absolute top-4 left-4 bg-emerald-deep text-gold text-xs font-semibold px-3 py-1.5 rounded-full tracking-wider">BESTSELLER</div>
+          </div>
+          <div class="p-6">
+            <h3 class="font-serif text-xl font-semibold text-charcoal mb-2" x-text="lang === 'en' ? 'Royal Rose Bouquet' : 'باقة الورود الملكية'"></h3>
+            <p class="text-charcoal/50 text-sm leading-relaxed mb-4" x-text="lang === 'en' ? 'A stunning arrangement of 24 premium long-stem roses, hand-tied with silk ribbon.' : 'ترتيب مذهل من 24 وردة فاخرة طويلة الساق، مربوطة يدوياً بشريط حريري.'"></p>
+            <div class="flex items-center justify-between">
+              <span class="text-emerald-deep font-bold text-xl">AED 150</span>
+              <a href="https://wa.me/971526894046?text=I%20would%20like%20to%20order%20the%20Royal%20Rose%20Bouquet" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 bg-[#25D366] hover:bg-[#20BD5B] text-white rounded-full px-5 py-2.5 text-xs font-semibold transition-all duration-300 hover:-translate-y-0.5 shadow-md">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                <span x-text="lang === 'en' ? 'WhatsApp Order' : 'اطلب واتساب'"></span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div x-show="activeFilter === 'all' || activeFilter === 'gifts'" x-transition class="card-hover group rounded-2xl overflow-hidden bg-white shadow-lg hover:shadow-2xl transition-all duration-500 fade-up border border-charcoal/5">
+          <div class="relative h-72 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&q=80&w=800" alt="Executive Luxury Hamper" class="w-full h-full object-cover" loading="lazy" />
+            <div class="absolute top-4 left-4 bg-gold text-emerald-deep text-xs font-semibold px-3 py-1.5 rounded-full tracking-wider">PREMIUM</div>
+          </div>
+          <div class="p-6">
+            <h3 class="font-serif text-xl font-semibold text-charcoal mb-2" x-text="lang === 'en' ? 'Executive Luxury Hamper' : 'سلة الهدايا التنفيذية'"></h3>
+            <p class="text-charcoal/50 text-sm leading-relaxed mb-4" x-text="lang === 'en' ? 'An exquisite hamper with artisan chocolates, dried fruits, premium dates, and gold-wrapped treats.' : 'سلة هدايا رائعة مع شوكولاتة حرفية وفواكه مجففة وتمور فاخرة وحلويات مغلفة بالذهب.'"></p>
+            <div class="flex items-center justify-between">
+              <span class="text-emerald-deep font-bold text-xl">AED 299</span>
+              <a href="https://wa.me/971526894046?text=I%20would%20like%20to%20order%20the%20Executive%20Luxury%20Hamper" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 bg-[#25D366] hover:bg-[#20BD5B] text-white rounded-full px-5 py-2.5 text-xs font-semibold transition-all duration-300 hover:-translate-y-0.5 shadow-md">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                <span x-text="lang === 'en' ? 'WhatsApp Order' : 'اطلب واتساب'"></span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div x-show="activeFilter === 'all' || activeFilter === 'perfume'" x-transition class="card-hover group rounded-2xl overflow-hidden bg-white shadow-lg hover:shadow-2xl transition-all duration-500 fade-up border border-charcoal/5">
+          <div class="relative h-72 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&q=80&w=800" alt="Royal Oud Collection" class="w-full h-full object-cover" loading="lazy" />
+            <div class="absolute top-4 left-4 bg-emerald-deep text-gold text-xs font-semibold px-3 py-1.5 rounded-full tracking-wider">SIGNATURE</div>
+          </div>
+          <div class="p-6">
+            <h3 class="font-serif text-xl font-semibold text-charcoal mb-2" x-text="lang === 'en' ? 'Royal Oud Collection' : 'مجموعة العود الملكية'"></h3>
+            <p class="text-charcoal/50 text-sm leading-relaxed mb-4" x-text="lang === 'en' ? 'A luxurious oud and bakhoor gift set, beautifully presented in an elegant wooden box.' : 'مجموعة هدايا عود وبخور فاخرة، تُقدّم بشكل أنيق في صندوق خشبي أنيق.'"></p>
+            <div class="flex items-center justify-between">
+              <span class="text-emerald-deep font-bold text-xl">AED 350</span>
+              <a href="https://wa.me/971526894046?text=I%20would%20like%20to%20order%20the%20Royal%20Oud%20Collection" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 bg-[#25D366] hover:bg-[#20BD5B] text-white rounded-full px-5 py-2.5 text-xs font-semibold transition-all duration-300 hover:-translate-y-0.5 shadow-md">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                <span x-text="lang === 'en' ? 'WhatsApp Order' : 'اطلب واتساب'"></span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div x-show="activeFilter === 'all' || activeFilter === 'chocolate'" x-transition class="card-hover group rounded-2xl overflow-hidden bg-white shadow-lg hover:shadow-2xl transition-all duration-500 fade-up border border-charcoal/5">
+          <div class="relative h-72 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&q=80&w=800" alt="Artisan Chocolate Box" class="w-full h-full object-cover" loading="lazy" />
+            <div class="absolute top-4 left-4 bg-gold text-emerald-deep text-xs font-semibold px-3 py-1.5 rounded-full tracking-wider">NEW</div>
+          </div>
+          <div class="p-6">
+            <h3 class="font-serif text-xl font-semibold text-charcoal mb-2" x-text="lang === 'en' ? 'Artisan Chocolate Box' : 'علبة الشوكولاتة الحرفية'"></h3>
+            <p class="text-charcoal/50 text-sm leading-relaxed mb-4" x-text="lang === 'en' ? 'Handcrafted Belgian chocolates in an elegant gift box with gold foil details.' : 'شوكولاتة بلجيكية مصنوعة يدوياً في علبة هدايا أنيقة مع تفاصيل ورق الذهب.'"></p>
+            <div class="flex items-center justify-between">
+              <span class="text-emerald-deep font-bold text-xl">AED 180</span>
+              <a href="https://wa.me/971526894046?text=I%20would%20like%20to%20order%20the%20Artisan%20Chocolate%20Box" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 bg-[#25D366] hover:bg-[#20BD5B] text-white rounded-full px-5 py-2.5 text-xs font-semibold transition-all duration-300 hover:-translate-y-0.5 shadow-md">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                <span x-text="lang === 'en' ? 'WhatsApp Order' : 'اطلب واتساب'"></span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div x-show="activeFilter === 'all' || activeFilter === 'flowers'" x-transition class="card-hover group rounded-2xl overflow-hidden bg-white shadow-lg hover:shadow-2xl transition-all duration-500 fade-up border border-charcoal/5">
+          <div class="relative h-72 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&q=80&w=800" alt="Grand Celebration Bouquet" class="w-full h-full object-cover" loading="lazy" />
+          </div>
+          <div class="p-6">
+            <h3 class="font-serif text-xl font-semibold text-charcoal mb-2" x-text="lang === 'en' ? 'Grand Celebration Bouquet' : 'باقة الاحتفال الكبرى'"></h3>
+            <p class="text-charcoal/50 text-sm leading-relaxed mb-4" x-text="lang === 'en' ? 'A breathtaking mix of exotic flowers, perfect for weddings and milestone celebrations.' : 'مزيج مذهل من الأزهار الاستوائية، مثالية للأعراس والاحتفالات الكبرى.'"></p>
+            <div class="flex items-center justify-between">
+              <span class="text-emerald-deep font-bold text-xl">AED 250</span>
+              <a href="https://wa.me/971526894046?text=I%20would%20like%20to%20order%20the%20Grand%20Celebration%20Bouquet" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 bg-[#25D366] hover:bg-[#20BD5B] text-white rounded-full px-5 py-2.5 text-xs font-semibold transition-all duration-300 hover:-translate-y-0.5 shadow-md">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                <span x-text="lang === 'en' ? 'WhatsApp Order' : 'اطلب واتساب'"></span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div x-show="activeFilter === 'all' || activeFilter === 'gifts'" x-transition class="card-hover group rounded-2xl overflow-hidden bg-white shadow-lg hover:shadow-2xl transition-all duration-500 fade-up border border-charcoal/5">
+          <div class="relative h-72 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&q=80&w=800" alt="Corporate Gift Package" class="w-full h-full object-cover" loading="lazy" />
+            <div class="absolute top-4 left-4 bg-emerald-deep text-gold text-xs font-semibold px-3 py-1.5 rounded-full tracking-wider">CORPORATE</div>
+          </div>
+          <div class="p-6">
+            <h3 class="font-serif text-xl font-semibold text-charcoal mb-2" x-text="lang === 'en' ? 'Corporate Gift Package' : 'حزمة الهدايا المؤسسية'"></h3>
+            <p class="text-charcoal/50 text-sm leading-relaxed mb-4" x-text="lang === 'en' ? 'Tailored gifting solutions for businesses with custom branding and premium packaging.' : 'حلول هدايا مخصصة للشركات مع علامة تجارية مخصصة وتغليف فاخر.'"></p>
+            <div class="flex items-center justify-between">
+              <span class="text-emerald-deep font-bold text-xl">AED 450</span>
+              <a href="https://wa.me/971526894046?text=I%20would%20like%20to%20order%20the%20Corporate%20Gift%20Package" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 bg-[#25D366] hover:bg-[#20BD5B] text-white rounded-full px-5 py-2.5 text-xs font-semibold transition-all duration-300 hover:-translate-y-0.5 shadow-md">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                <span x-text="lang === 'en' ? 'WhatsApp Order' : 'اطلب واتساب'"></span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US -->
+  <section id="why-us" class="py-24 lg:py-32 bg-emerald-deep relative overflow-hidden">
+    <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-gold/30 to-transparent"></div>
+    <div class="absolute top-10 right-10 w-96 h-96 bg-gold/3 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-10 left-10 w-72 h-72 bg-gold/5 rounded-full blur-3xl"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="text-center mb-16 fade-up">
+        <span class="text-gold text-sm font-semibold tracking-widest uppercase">Why Choose Us</span>
+        <h2 class="font-serif text-4xl sm:text-5xl text-white mt-4 mb-6 font-bold" x-text="lang === 'en' ? 'The Naseem Al Shamal Promise' : 'وعد نسيم الشمال'"></h2>
+        <p class="text-white/60 max-w-2xl mx-auto text-lg" x-text="lang === 'en' ? 'Every gift tells a story. We make sure yours is unforgettable.' : 'كل هدايا تروي قصة. نحن نتأكد أن قصتك لا تُنسى.'"></p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="text-center p-8 rounded-2xl glass border border-white/5 hover:border-gold/20 transition-all duration-500 group fade-up">
+          <div class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-gold/10 flex items-center justify-center group-hover:bg-gold/20 transition-colors duration-500">
+            <svg class="w-8 h-8 text-gold" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H18.75m-7.5-7.5H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125h3.75M9 6.75h.008v.008H9V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM15 6.75h.008v.008H15V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM12 3.75v.75m0 3v.75m0 3v.75M9 12h6m-6 0H6.375c-.621 0-1.125.504-1.125 1.125V15h3.375m-3.375 0h6.75"/></svg>
+          </div>
+          <h3 class="font-serif text-lg text-white font-semibold mb-3" x-text="lang === 'en' ? 'Same-Day Express Delivery' : 'توصيل سريع في نفس اليوم'"></h3>
+          <p class="text-white/50 text-sm leading-relaxed" x-text="lang === 'en' ? 'Order before 8 PM and receive your gifts the same day across Sharjah and Dubai.' : 'اطلب قبل الساعة 8 مساءً واستلم هداياك في نفس اليوم في الشارقة ودبي.'"></p>
+        </div>
+
+        <div class="text-center p-8 rounded-2xl glass border border-white/5 hover:border-gold/20 transition-all duration-500 group fade-up">
+          <div class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-gold/10 flex items-center justify-center group-hover:bg-gold/20 transition-colors duration-500">
+            <svg class="w-8 h-8 text-gold" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.122a3 3 0 00-5.78 1.128 2.25 2.25 0 01-2.4 2.245 4.5 4.5 0 008.4-2.245c0-.399-.078-.78-.22-1.128zm0 0a15.998 15.998 0 003.388-1.62m-5.043-.025a15.994 15.994 0 011.622-3.395m3.42 3.42a15.995 15.995 0 004.764-4.648l3.876-5.814a1.151 1.151 0 00-1.597-1.597L14.146 6.32a15.996 15.996 0 00-4.649 4.763m3.42 3.42a6.776 6.776 0 00-3.42-3.42"/></svg>
+          </div>
+          <h3 class="font-serif text-lg text-white font-semibold mb-3" x-text="lang === 'en' ? 'Custom Personalization' : 'تخصيص شخصي'"></h3>
+          <p class="text-white/50 text-sm leading-relaxed" x-text="lang === 'en' ? 'Add custom ribbons, cards, and personal messages to make every gift uniquely yours.' : 'أضف لوحات وبطاقات ورسائل شخصية لجعل كل هدايا فريدة من نوعها.'"></p>
+        </div>
+
+        <div class="text-center p-8 rounded-2xl glass border border-white/5 hover:border-gold/20 transition-all duration-500 group fade-up">
+          <div class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-gold/10 flex items-center justify-center group-hover:bg-gold/20 transition-colors duration-500">
+            <svg class="w-8 h-8 text-gold" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5"/></svg>
+          </div>
+          <h3 class="font-serif text-lg text-white font-semibold mb-3" x-text="lang === 'en' ? '100% Freshness Guarantee' : 'ضمان نضجة 100%'"></h3>
+          <p class="text-white/50 text-sm leading-relaxed" x-text="lang === 'en' ? 'Our floral arrangements are crafted fresh daily and backed by our satisfaction promise.' : 'ترتيباتنا الزهرية تُصنع طازجة يومياً ومضمونة بوعود رضا العملاء.'"></p>
+        </div>
+
+        <div class="text-center p-8 rounded-2xl glass border border-white/5 hover:border-gold/20 transition-all duration-500 group fade-up">
+          <div class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-gold/10 flex items-center justify-center group-hover:bg-gold/20 transition-colors duration-500">
+            <svg class="w-8 h-8 text-gold" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 00.75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 00-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0112 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 01-.673-.38m0 0A2.18 2.18 0 013 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 013.413-.387m7.5 0V5.25A2.25 2.25 0 0013.5 3h-3a2.25 2.25 0 00-2.25 2.25v.894m7.5 0a48.667 48.667 0 00-7.5 0M12 12.75h.008v.008H12v-.008z"/></svg>
+          </div>
+          <h3 class="font-serif text-lg text-white font-semibold mb-3" x-text="lang === 'en' ? 'Corporate & Bulk Orders' : 'طلبات مؤسسية وكبيرة'"></h3>
+          <p class="text-white/50 text-sm leading-relaxed" x-text="lang === 'en' ? 'Special pricing and dedicated support for corporate events and bulk gifting needs.' : 'أسعار خاصة ودعم مخصص للفعاليات المؤسسية واحتياجات الهدايا الكبيرة.'"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="py-24 lg:py-32 bg-cream relative">
+    <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-gold/30 to-transparent"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 fade-up">
+        <span class="text-gold text-sm font-semibold tracking-widest uppercase">Get in Touch</span>
+        <h2 class="font-serif text-4xl sm:text-5xl text-charcoal mt-4 mb-6 font-bold" x-text="lang === 'en' ? 'Visit Us or Say Hello' : 'زورنا أو قل مرحباً'"></h2>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
+        <div class="space-y-8 fade-up">
+          <div class="flex gap-4 p-6 rounded-2xl bg-white shadow-sm border border-charcoal/5 hover:shadow-md transition-shadow">
+            <div class="w-12 h-12 rounded-xl bg-emerald-deep/5 flex items-center justify-center flex-shrink-0">
+              <svg class="w-6 h-6 text-emerald-deep" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+            </div>
+            <div>
+              <h4 class="font-serif text-lg font-semibold text-charcoal mb-1" x-text="lang === 'en' ? 'Our Location' : 'موقعنا'"></h4>
+              <p class="text-charcoal/60 text-sm leading-relaxed" x-text="lang === 'en' ? 'Industrial Area 11, Sharjah, UAE' : 'المنطقة الصناعية 11، الشارقة، الإمارات'"></p>
+            </div>
+          </div>
+
+          <div class="flex gap-4 p-6 rounded-2xl bg-white shadow-sm border border-charcoal/5 hover:shadow-md transition-shadow">
+            <div class="w-12 h-12 rounded-xl bg-emerald-deep/5 flex items-center justify-center flex-shrink-0">
+              <svg class="w-6 h-6 text-emerald-deep" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+            </div>
+            <div>
+              <h4 class="font-serif text-lg font-semibold text-charcoal mb-1" x-text="lang === 'en' ? 'Call Us' : 'اتصل بنا'"></h4>
+              <a href="tel:+971526894046" class="text-gold font-semibold text-sm hover:text-gold-dark transition-colors">+971 52 689 4046</a>
+            </div>
+          </div>
+
+          <div class="flex gap-4 p-6 rounded-2xl bg-white shadow-sm border border-charcoal/5 hover:shadow-md transition-shadow">
+            <div class="w-12 h-12 rounded-xl bg-emerald-deep/5 flex items-center justify-center flex-shrink-0">
+              <svg class="w-6 h-6 text-emerald-deep" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <div>
+              <h4 class="font-serif text-lg font-semibold text-charcoal mb-2" x-text="lang === 'en' ? 'Store Hours' : 'ساعات العمل'"></h4>
+              <div class="space-y-1">
+                <div class="flex items-center gap-2 text-sm text-charcoal/60">
+                  <div class="w-2 h-2 rounded-full bg-[#25D366]"></div>
+                  <span x-text="lang === 'en' ? 'Mon-Thu, Sat-Sun: 9:00 AM - 11:00 PM' : 'الاثنين-الخميس، السبت-الأحد: 9:00 صباحاً - 11:00 مساءً'"></span>
+                </div>
+                <div class="flex items-center gap-2 text-sm text-charcoal/60">
+                  <div class="w-2 h-2 rounded-full bg-gold"></div>
+                  <span x-text="lang === 'en' ? 'Friday: 1:00 PM - 11:00 PM' : 'الجمعة: 1:00 ظهراً - 11:00 مساءً'"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fade-up">
+          <div class="rounded-2xl overflow-hidden shadow-lg border border-charcoal/5 h-full min-h-[400px]">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3606.177656042919!2d55.3862!3d25.3463!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ef5f7a5e3b3c0c1%3A0x1234567890abcdef!2sIndustrial%20Area%2011%2C%20Sharjah!5e0!3m2!1sen!2sae!4v1234567890" width="100%" height="100%" style="border:0; min-height: 400px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Naseem Al Shamal Gifts Location"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-charcoal text-white relative">
+    <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-gold/20 to-transparent"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+        <div class="lg:col-span-1">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-10 h-10 rounded-full gold-gradient flex items-center justify-center">
+              <svg class="w-5 h-5 text-emerald-deep" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+            </div>
+            <div>
+              <span class="font-serif text-lg font-semibold block leading-tight">Naseem Al Shamal Gifts</span>
+              <span class="text-gold text-xs font-arabic block leading-tight">نسيم الشمال للهدايا</span>
+            </div>
+          </div>
+          <p class="text-white/40 text-sm leading-relaxed mb-6" x-text="lang === 'en' ? 'Sharjah\\'s premier destination for luxury gifts, fresh flowers, and bespoke celebrations.' : 'وجهة الشارقة الأولى للهدايا الفاخرة والزهور الطازجة والاحتفالات المخصصة.'"></p>
+          <div class="flex gap-3">
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-gold/20 flex items-center justify-center transition-colors group" aria-label="Instagram">
+              <svg class="w-5 h-5 text-white/60 group-hover:text-gold transition-colors" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            </a>
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-gold/20 flex items-center justify-center transition-colors group" aria-label="Facebook">
+              <svg class="w-5 h-5 text-white/60 group-hover:text-gold transition-colors" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+            <a href="https://wa.me/971526894046" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-[#25D366]/20 flex items-center justify-center transition-colors group" aria-label="WhatsApp">
+              <svg class="w-5 h-5 text-white/60 group-hover:text-[#25D366] transition-colors" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-serif text-lg font-semibold mb-6" x-text="lang === 'en' ? 'Quick Links' : 'روابط سريعة'"></h4>
+          <ul class="space-y-3">
+            <li><a href="#home" class="text-white/40 hover:text-gold text-sm transition-colors" x-text="lang === 'en' ? 'Home' : 'الرئيسية'"></a></li>
+            <li><a href="#categories" class="text-white/40 hover:text-gold text-sm transition-colors" x-text="lang === 'en' ? 'Categories' : 'الفئات'"></a></li>
+            <li><a href="#products" class="text-white/40 hover:text-gold text-sm transition-colors" x-text="lang === 'en' ? 'Featured Products' : 'المنتجات المميزة'"></a></li>
+            <li><a href="#why-us" class="text-white/40 hover:text-gold text-sm transition-colors" x-text="lang === 'en' ? 'Why Choose Us' : 'لماذا تختارنا'"></a></li>
+            <li><a href="#contact" class="text-white/40 hover:text-gold text-sm transition-colors" x-text="lang === 'en' ? 'Contact Us' : 'اتصل بنا'"></a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-serif text-lg font-semibold mb-6" x-text="lang === 'en' ? 'Our Services' : 'خدماتنا'"></h4>
+          <ul class="space-y-3">
+            <li><span class="text-white/40 text-sm" x-text="lang === 'en' ? 'Fresh Flower Delivery' : 'توصيل الزهور الطازجة'"></span></li>
+            <li><span class="text-white/40 text-sm" x-text="lang === 'en' ? 'Gift Box Customization' : 'تخصيص علب الهدايا'"></span></li>
+            <li><span class="text-white/40 text-sm" x-text="lang === 'en' ? 'Corporate Gifting' : 'الهدايا المؤسسية'"></span></li>
+            <li><span class="text-white/40 text-sm" x-text="lang === 'en' ? 'Event Decoration' : 'تزيين الفعاليات'"></span></li>
+            <li><span class="text-white/40 text-sm" x-text="lang === 'en' ? 'Same-Day Delivery' : 'توصيل في نفس اليوم'"></span></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-serif text-lg font-semibold mb-6" x-text="lang === 'en' ? 'Contact Details' : 'بيانات الاتصال'"></h4>
+          <div class="space-y-4">
+            <div class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-gold mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+              <span class="text-white/40 text-sm" x-text="lang === 'en' ? 'Industrial Area 11, Sharjah, UAE' : 'المنطقة الصناعية 11، الشارقة، الإمارات'"></span>
+            </div>
+            <div class="flex items-center gap-3">
+              <svg class="w-5 h-5 text-gold flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+              <a href="tel:+971526894046" class="text-white/40 text-sm hover:text-gold transition-colors">+971 52 689 4046</a>
+            </div>
+            <div class="flex items-center gap-3">
+              <svg class="w-5 h-5 text-gold flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+              <a href="https://wa.me/971526894046" target="_blank" rel="noopener noreferrer" class="text-white/40 text-sm hover:text-[#25D366] transition-colors">WhatsApp Us</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4">
+        <p class="text-white/30 text-xs" x-text="lang === 'en' ? '2024 Naseem Al Shamal Gifts. All rights reserved.' : '2024 نسيم الشمال للهدايا. جميع الحقوق محفوظة.'"></p>
+        <p class="text-white/30 text-xs" x-text="lang === 'en' ? 'Industrial Area 11, Sharjah, UAE' : 'المنطقة الصناعية 11، الشارقة، الإمارات'"></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Floating Button -->
+  <a href="https://wa.me/971526894046" target="_blank" rel="noopener noreferrer" class="fixed bottom-6 right-6 z-50 w-14 h-14 bg-[#25D366] hover:bg-[#20BD5B] rounded-full flex items-center justify-center shadow-2xl hover:shadow-[#25D366]/30 transition-all duration-300 hover:scale-110 float-anim" aria-label="Order on WhatsApp">
+    <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+  </a>
+
+  <!-- SCRIPTS -->
+  <script>
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('nav-scrolled');
+      } else {
+        navbar.classList.remove('nav-scrolled');
+      }
+    });
+
+    // Intersection Observer for fade-up animations
+    const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
